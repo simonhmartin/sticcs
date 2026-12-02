@@ -126,7 +126,7 @@ def make_vcf_with_DC_field(vcf, out_name, outgroups=None, use_REF_as_anc=False):
         
         if n_alleles < 2: continue
         
-        allele_counts = np.array([get_allele_counts(geno[:2], n_alleles) for geno in variant.genotypes])
+        allele_counts = np.array([get_allele_counts(geno[:-1], n_alleles) for geno in variant.genotypes])
         
         if use_REF_as_anc:
             anc=0
